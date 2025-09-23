@@ -163,5 +163,48 @@
 </footer>
 
 <script src="main.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const commentForm = document.querySelector(".comment-form");
+    const commentList = document.querySelector(".comment-container");
+
+    commentForm.addEventListener("submit", function (event) {
+      event.preventDefault(); // prevent page reload
+
+      const nameInput = document.querySelector("#comment-name");
+      const commentInput = document.querySelector("#comment-text");
+
+      const name = nameInput.value.trim();
+      const comment = commentInput.value.trim();
+
+      if (!name || !comment) {
+        alert("Please enter both a name and a comment.");
+        return;
+      }
+
+      // Create new comment elements
+      const newComment = document.createElement("li");
+
+      const nameParagraph = document.createElement("p");
+      const strongName = document.createElement("strong");
+      strongName.textContent = name;
+      nameParagraph.appendChild(strongName);
+
+      const commentParagraph = document.createElement("p");
+      commentParagraph.textContent = comment;
+
+      // Append to the new comment <li>
+      newComment.appendChild(nameParagraph);
+      newComment.appendChild(commentParagraph);
+
+      // Add to the comment list
+      commentList.appendChild(newComment);
+
+      // Clear form fields
+      nameInput.value = "";
+      commentInput.value = "";
+    });
+  });
+</script>
 </body>
 </html>
