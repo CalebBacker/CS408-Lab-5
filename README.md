@@ -30,6 +30,7 @@ npm test
 
 ## Accessibility Lab Answers
 
+All lab 5 files are in the accessibility-lab folder.
 
 Launch the web page by using live preview in VS code, or by hitting run in IntelliJ.
 
